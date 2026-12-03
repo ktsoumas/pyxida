@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Πυξίδα Σπουδών 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></symbol>
+  <symbol id="i-teach" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.4 3.6 5.2"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="#home" id="brand"></a>
+    <nav class="tabs" id="tabs" aria-label="Μενού">
+      <a href="#home" data-t="home"><svg><use href="#i-home"/></svg>Αρχική</a>
+      <a href="#quiz" data-t="quiz"><svg><use href="#i-quiz"/></svg>Τεστ</a>
+      <a href="#discover" data-t="discover"><svg><use href="#i-find"/></svg>Σχολές</a>
+      <a href="#map" data-t="map"><svg><use href="#i-map"/></svg>Χάρτης</a>
+      <a href="#calc" data-t="calc"><svg><use href="#i-calc"/></svg>Μόρια</a>
+      <a href="#mine" data-t="mine"><svg><use href="#i-list"/></svg>Η λίστα μου<b class="badge" id="mineN"></b></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ ΑΡΧΙΚΗ ============ -->
+<section class="tab" id="t-home">
+  <div class="band homehero"><div class="wrap">
+    <h1 id="homeTitle"></h1>
+    <p class="lede" id="homeTag"></p>
+    <div class="tiles">
+      <a class="tile big" href="#quiz"><svg><use href="#i-quiz"/></svg><b>Κάνε το τεστ</b><span>Δεν ξέρεις τι σου ταιριάζει; Απάντα σε λίγες ερωτήσεις και δες κατηγορίες σπουδών και πεδίο.</span></a>
+      <a class="tile" href="#discover"><svg><use href="#i-find"/></svg><b>Βρες σχολές</b><span>Όλα τα τμήματα με βάσεις 2025–2026, ανά κατηγορία ή επάγγελμα.</span></a>
+      <a class="tile" href="#map"><svg><use href="#i-map"/></svg><b>Χάρτης</b><span>Σχολές ανά πόλη και πόσο μακριά είναι από το σπίτι σου.</span></a>
+      <a class="tile" href="#calc"><svg><use href="#i-calc"/></svg><b>Υπολόγισε μόρια</b><span>Βάλε τους βαθμούς που περιμένεις και δες πού περνάς.</span></a>
+      <a class="tile" href="#mine"><svg><use href="#i-list"/></svg><b>Η λίστα μου</b><span>Το πρόχειρο μηχανογραφικό σου: όνειρα, ρεαλιστικά, σίγουρα.</span></a>
+      <a class="tile slim" href="#teacher" id="tileTeach"><svg><use href="#i-teach"/></svg><b>Για καθηγητές</b><span>Δες τις λίστες όλης της τάξης με τους κωδικούς των μαθητών.</span></a>
+    </div>
+    <div id="homeContact"></div>
+  </div></div>
+</section>
+
+<!-- ============ ΑΝΑΚΑΛΥΨΗ ============ -->
+<section class="tab" id="t-discover">
+  <div class="band"><div class="wrap hero">
+    <div>
+      <h1>Πού σε πάνε τα μόριά σου; Όλες οι σχολές, πάνω σε μία κλίμακα</h1>
+      <p class="lede">Κάθε κουκκίδα είναι ένα τμήμα. Γέμιση σημαίνει βάση 2026, κύκλος χωρίς γέμιση σημαίνει ότι έχουμε μόνο τη βάση 2025. Γράψε έναν στόχο μορίων ή ένα επάγγελμα και δες τι «ανοίγει».</p>
+    </div>
+    <div class="mebox">
+      <label for="me">Τα μόριά μου</label>
+      <input id="me" type="number" inputmode="numeric" min="5000" max="21000" step="100">
+      <input id="meR" type="range" min="7000" max="20500" step="100" aria-label="Μόρια">
+      <span class="pass" id="pass"></span>
+      <a class="note" href="#calc">Δεν ξέρεις τα μόριά σου; Υπολόγισέ τα →</a>
+    </div>
+    <div class="profbox">
+      <label for="prof">Θέλω να γίνω…</label>
+      <input id="prof" list="profs" placeholder="π.χ. Ψυχολόγος, Προγραμματιστής, Δάσκαλος" autocomplete="off">
+      <datalist id="profs"></datalist>
+      <span id="profChip"></span>
+    </div>
+    <div class="fig" id="fig"><svg id="sv" role="img" aria-label="Βάσεις ανά επιστημονικό πεδίο"></svg><div class="tip" id="tip"></div></div>
+    <div class="fields" id="fields"></div>
+  </div></div>
+
+  <div class="bar"><div class="wrap barin">
+    <div class="seg" id="view" role="group" aria-label="Ομαδοποίηση">
+      <button data-v="cat">Κατηγορίες</button><button data-v="city">Πόλη</button><button data-v="field">Πεδίο</button>
+    </div>
+    <input id="q" type="search" placeholder="Αναζήτηση: π.χ. Πληροφορική, Πάτρα, ΑΠΘ" aria-label="Αναζήτηση">
+    <select id="city" aria-label="Πόλη"><option value="">Όλες οι πόλεις</option></select>
+    <label class="chk"><input type="checkbox" id="only"> μόνο όσα πιάνω</label>
+    <button class="btn alt sm" id="resetF" hidden>Μηδενισμός κριτηρίων</button>
+    <span class="cnt" id="cnt"></span>
+  </div></div>
+
+  <div class="band"><div class="wrap" id="list"></div></div>
+</section>
+
+<!-- ============ ΤΕΣΤ ============ -->
+<section class="tab" id="t-quiz" hidden>
+  <div class="band"><div class="wrap narrow" id="quiz"></div></div>
+</section>
+
+<!-- ============ ΧΑΡΤΗΣ ============ -->
+<section class="tab" id="t-map" hidden>
+  <div class="band mapband"><div class="wrap">
+    <header class="mh">
+      <h1>Διάλεξε περιοχή στον χάρτη</h1>
+      <p class="lede">Το μέγεθος του κύκλου δείχνει πόσα τμήματα έχει η πόλη, και το χρώμα πόσα από αυτά πιάνεις με τον στόχο σου. Πες μας πού μένεις για να δεις και αποστάσεις.</p>
+    </header>
+    <div class="homebox">
+      <label for="home">Μένω σε</label>
+      <select id="home"><option value="">Δεν θέλω να πω</option></select>
+      <label for="km">Μέχρι</label>
+      <select id="km"><option value="0">οποιαδήποτε απόσταση</option><option value="100">100 χλμ</option><option value="200">200 χλμ</option><option value="350">350 χλμ</option><option value="500">500 χλμ</option></select>
+    </div>
+    <p class="note" id="mapF"></p>
+    <div class="mapgrid">
+      <div class="mapbox"><div id="map" role="application" aria-label="Χάρτης πόλεων με πανεπιστημιακά τμήματα"></div>
+        <div class="legend"><span><i style="background:#127a4f"></i>πιάνεις τα περισσότερα</span><span><i style="background:#e0a400"></i>κάποια</span><span><i style="background:#c1121f"></i>λίγα ή κανένα</span><span><i class="sel"></i>επιλεγμένη</span><span><i class="hm"></i>το σπίτι σου</span></div>
+      </div>
+      <div class="cpanel"><div class="ctop"><strong id="csel">Όλες οι πόλεις</strong><button class="btn alt sm" id="cclr" hidden>Όλη η Ελλάδα</button></div><div class="clist" id="clist"></div></div>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap" id="mapList"></div></div>
+</section>
+
+<!-- ============ ΜΟΡΙΑ ============ -->
+<section class="tab" id="t-calc" hidden>
+  <div class="band"><div class="wrap narrow" id="calc"></div></div>
+</section>
+
+<!-- ============ Η ΛΙΣΤΑ ΜΟΥ ============ -->
+<section class="tab" id="t-mine" hidden>
+  <div class="band"><div class="wrap narrow" id="mine"></div></div>
+</section>
+
+<!-- ============ ΣΥΜΒΟΥΛΟΣ ============ -->
+<section class="tab" id="t-teacher" hidden>
+  <div class="band"><div class="wrap" id="teacher"></div></div>
+</section>
+</main>
+
+<footer class="band foot"><div class="wrap">
+  <p>Βάσεις 2026 και 2025 (ΓΕΛ ημερήσια), όπως τις συγκέντρωσαν το <a href="https://stadiodromia.gr/ektimhsh_base2n/2026_apotelesmata.pdf">stadiodromia.gr</a>, το <a href="https://www.alfavita.gr/panellinies/554564_baseis-eisagogis-2026-oi-20-sholes-me-ta-perissotera-moria-poy-trypane-tabani">alfavita.gr</a> και <a href="https://www.tanea.gr/2026/07/23/greece/vaseis-2026-panelladikes-poies-sxoles-ektinaxtikan-oi-ekplikseis-kai-oi-10-000-kenes-theseis/">Τα Νέα</a>. Περιγραφές, επαγγέλματα, τεστ και προϋποθέσεις είναι γενικός οδηγός. Για τα επίσημα στοιχεία, δες το Μηχανογραφικό Δελτίο του Υπουργείου Παιδείας.</p>
+  <p id="footNote"></p>
+  <p class="noprint"><button class="btn alt sm" id="resetAll">Ξεκίνα από την αρχή</button></p>
+  <p><a href="#teacher" id="footTeach">Για καθηγητές και συμβούλους σταδιοδρομίας →</a></p>
+</div></footer>
+
+<nav class="bottom" id="bottom" aria-label="Μενού">
+  <a href="#home" data-t="home"><svg><use href="#i-home"/></svg>Αρχική</a>
+  <a href="#quiz" data-t="quiz"><svg><use href="#i-quiz"/></svg>Τεστ</a>
+  <a href="#discover" data-t="discover"><svg><use href="#i-find"/></svg>Σχολές</a>
+  <a href="#map" data-t="map"><svg><use href="#i-map"/></svg>Χάρτης</a>
+  <a href="#calc" data-t="calc"><svg><use href="#i-calc"/></svg>Μόρια</a>
+  <a href="#mine" data-t="mine"><svg><use href="#i-list"/></svg>Λίστα<b class="badge" id="mineN2"></b></a>
+</nav>
+
+<div class="tray" id="tray" hidden></div>
+<dialog id="dlg"><div class="dw" id="dw"></div></dialog>
+<dialog id="cmpDlg" class="wide"><div class="dw" id="cmp"></div></dialog>
+<dialog id="rstDlg" class="wide" style="width:min(520px,94vw)"><div class="dw">
+  <div class="top2"><h2>Ξεκίνα από την αρχή</h2><button class="x" data-close aria-label="Κλείσιμο">×</button></div>
+  <p style="margin:0">Τι θέλεις να μηδενιστεί;</p>
+  <div class="acts" style="flex-direction:column">
+    <button class="btn alt" data-reset="filters">Μόνο τα κριτήρια αναζήτησης<span class="note" style="font-weight:400">&nbsp;(πεδίο, πόλη, επάγγελμα, απόσταση)</span></button>
+    <button class="btn" data-reset="all" style="background:var(--no);color:#fff">Όλα: κριτήρια, λίστα, τεστ, μόρια</button>
+  </div>
+  <p class="note" style="margin:0">Αυτό δεν αναιρείται. Η λίστα σου θα χαθεί από αυτή τη συσκευή.</p>
+</div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="config.js"></script>
+<script src="meta.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ρυθμίσεις εμφάνισης</title>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600&display=swap" rel="stylesheet">
+<style>
+/* Σελίδα ρυθμίσεων white-label: φόρμα αριστερά, ζωντανή προεπισκόπηση δεξιά */
+:root{color-scheme:light;--bg:#fff;--ink:#141821;--mute:#5b6270;--line:#e3e6eb;--soft:#f4f5f7;--pri:#141821;--on:#fff;--acc:#c1121f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.55 Commissioner,system-ui,sans-serif}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(28px,4vw,42px)}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px)}
+.lede{color:var(--mute);max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:20px}
+.card{background:var(--bg);border-radius:18px;padding:22px;display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input[type=text],input[type=email],input[type=tel],textarea{font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input[type=color]{width:100%;height:46px;border:1.5px solid var(--line);border-radius:10px;padding:3px;background:#fff}
+.chk{display:flex;gap:8px;align-items:center;font-weight:500}
+.chk input{width:18px;height:18px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;font-weight:700;padding:12px 16px;border-radius:12px;background:var(--ink);color:#fff;min-height:44px}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn:focus-visible,input:focus-visible{outline:3px solid #0b4f8a;outline-offset:2px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:center;cursor:pointer}
+.drop img{max-height:48px;max-width:160px}
+.note{font-size:13px;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:12px}
+legend{font-family:Literata,serif;font-size:19px;margin-bottom:8px}
+/* προεπισκόπηση */
+.pv{position:sticky;top:16px}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font-family:Literata,serif;font-weight:600;font-size:19px;color:var(--pri)}
+.ph img{height:34px;max-width:160px;object-fit:contain}
+.ph nav{margin-left:auto;display:flex;gap:4px;font:600 13px Commissioner,sans-serif}
+.ph nav span{padding:7px 10px;border-radius:9px;color:var(--mute)}
+.ph nav span.on{background:var(--pri);color:var(--on)}
+.pb{padding:20px 16px;display:grid;gap:14px}
+.pt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pt div{border-radius:14px;padding:14px;background:var(--soft);font-size:14px}
+.pt div b{display:block;font-family:Literata,serif;font-size:17px}
+.pt .big{background:var(--pri);color:var(--on)}
+.badge{display:inline-block;padding:2px 8px;border-radius:9px;background:var(--acc);color:#fff;font-size:12px;font-weight:700}
+.fd{display:flex;gap:8px}.fd i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.contact{border:2px solid var(--acc);border-radius:14px;padding:12px 14px;font-size:14px}
+pre{white-space:pre-wrap;word-break:break-all;background:var(--soft);border-radius:10px;padding:12px;font-size:12px;max-height:240px;overflow:auto}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.pv{position:static}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Ρυθμίσεις εμφάνισης</h1>
+  <p class="lede">Βάλε το όνομα, το λογότυπο και τα χρώματά σου. Στο τέλος πάτα «Κατέβασμα config.js» και βάλε το αρχείο στον φάκελο της εφαρμογής, στη θέση του παλιού. Αν το κατέβασμα δεν επιτρέπεται, πάτα «Αντιγραφή», άνοιξε το config.js με το Σημειωματάριο και επικόλλησε από πάνω.</p>
+  <div class="grid">
+    <form class="card" id="f" autocomplete="off">
+      <fieldset><legend>Ταυτότητα</legend>
+        <label>Όνομα<input type="text" name="name"></label>
+        <label>Φράση στην αρχική<input type="text" name="tagline"></label>
+        <div class="drop" id="drop" tabindex="0" role="button" aria-label="Ανέβασμα λογοτύπου"><img id="lgPrev" alt="" hidden><span><b>Λογότυπο</b><br><span class="note">Πάτα ή σύρε εδώ εικόνα (PNG, JPG, SVG). Θα μπει μέσα στο config.js, οπότε δεν χρειάζεται ξεχωριστό αρχείο.</span></span></div>
+        <input type="file" id="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+        <div class="acts"><button type="button" class="btn alt" id="noLogo">Χωρίς λογότυπο</button></div>
+        <label class="chk"><input type="checkbox" name="showName"> Να φαίνεται και το όνομα δίπλα στο λογότυπο</label>
+      </fieldset>
+      <fieldset><legend>Χρώματα</legend>
+        <div class="row2"><label>Κύριο (κουμπιά, μενού)<input type="color" name="primary"></label><label>Δευτερεύον (σήματα, λεπτομέρειες)<input type="color" name="accent"></label></div>
+        <div class="row2"><label>1ο πεδίο<input type="color" name="f1"></label><label>2ο πεδίο<input type="color" name="f2"></label><label>3ο πεδίο<input type="color" name="f3"></label><label>4ο πεδίο<input type="color" name="f4"></label></div>
+        <div class="acts"><button type="button" class="btn alt" id="pickLogo">Πάρε χρώματα από το λογότυπο</button><button type="button" class="btn alt" id="defCol">Προεπιλεγμένα χρώματα</button></div>
+      </fieldset>
+      <fieldset><legend>Επικοινωνία (προαιρετικά)</legend>
+        <label>Τίτλος κουτιού<input type="text" name="ctitle"></label>
+        <label>Κείμενο<input type="text" name="ctext" placeholder="π.χ. Κλείσε δωρεάν ραντεβού επαγγελματικού προσανατολισμού."></label>
+        <div class="row2"><label>Τηλέφωνο<input type="tel" name="phone"></label><label>Email<input type="email" name="email"></label></div>
+        <label>Ιστότοπος<input type="text" name="web" placeholder="π.χ. frontistirio.gr"></label>
+        <label>Κείμενο στο κάτω μέρος<input type="text" name="footerNote"></label>
+        <label class="chk"><input type="checkbox" name="teacherPage"> Σελίδα «Για καθηγητές»</label>
+      </fieldset>
+      <div class="acts"><button type="button" class="btn" id="dl">Κατέβασμα config.js</button><button type="button" class="btn alt" id="cp">Αντιγραφή</button></div>
+      <details><summary class="note">Δες το αρχείο</summary><pre id="out"></pre></details>
+    </form>
+    <div class="pv card" style="padding:0;overflow:hidden" aria-label="Προεπισκόπηση">
+      <div class="ph" id="pvHead"></div>
+      <div class="pb">
+        <h2 id="pvName"></h2><p class="note" id="pvTag" style="margin:0;font-size:15px"></p>
+        <div class="pt"><div class="big"><b>Κάνε το τεστ</b>Τι σου ταιριάζει;</div><div><b>Βρες σχολές</b>Βάσεις 2025–2026</div></div>
+        <div class="acts"><span class="btn" style="background:var(--pri);color:var(--on)">★ Στη λίστα μου</span><span class="badge">3</span></div>
+        <div class="fd"><i id="c1"></i><i id="c2"></i><i id="c3"></i><i id="c4"></i><span class="note">χρώματα πεδίων</span></div>
+        <div class="contact" id="pvContact"></div>
+      </div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:20px"><a href="index.html">← Πίσω στην εφαρμογή</a></p>
+</div>
+<div class="toast" id="toast"></div>
+<script src="config.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), f = $('#f');
+const DEF = { primary: '#141821', accent: '#c1121f', f1: '#c1121f', f2: '#0b4f8a', f3: '#127a4f', f4: '#d26a00' };
+const B0 = typeof BRAND === 'object' ? BRAND : {};
+let logo = B0.logo || '';
+const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 1800); };
+const hex = v => /^#[0-9a-f]{6}$/i.test(v || '') ? v : '';
+const lum = h => { const n = parseInt(h.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+const C = B0.contact || {}, FC = B0.fieldColors || {}, CO = B0.colors || {};
+const set = (n, v) => { const el = f.elements[n]; if (el.type === 'checkbox') el.checked = !!v; else el.value = v ?? ''; };
+set('name', B0.name || 'Πυξίδα Σπουδών'); set('tagline', B0.tagline || ''); set('showName', B0.showName !== false);
+set('primary', hex(CO.primary) || DEF.primary); set('accent', hex(CO.accent) || DEF.accent);
+[1, 2, 3, 4].forEach(i => set('f' + i, hex(FC[i]) || DEF['f' + i]));
+set('ctitle', C.title || 'Θες να το συζητήσεις με σύμβουλο;'); set('ctext', C.text); set('phone', C.phone); set('email', C.email); set('web', C.web);
+set('footerNote', B0.footerNote); set('teacherPage', B0.teacherPage !== false);
+
+function cfg() {
+  const v = n => f.elements[n].type === 'checkbox' ? f.elements[n].checked : f.elements[n].value.trim();
+  const fc = {}; [1, 2, 3, 4].forEach(i => fc[i] = v('f' + i) === DEF['f' + i] ? '' : v('f' + i));
+  return { name: v('name') || 'Πυξίδα Σπουδών', tagline: v('tagline'), logo, showName: v('showName'), colors: { primary: v('primary'), accent: v('accent') }, fieldColors: fc,
+    contact: { title: v('ctitle'), text: v('ctext'), phone: v('phone'), email: v('email'), web: v('web') }, footerNote: v('footerNote'), teacherPage: v('teacherPage') };
+}
+const file = c => `// ============================================================\n//  ΡΥΘΜΙΣΕΙΣ ΕΜΦΑΝΙΣΗΣ (white-label)\n//  Φτιάχτηκε από το brand.html. Μπορείς να το ξαναφτιάξεις από εκεί.\n// ============================================================\nconst BRAND = ${JSON.stringify(c, null, 2)};\n`;
+function upd() {
+  const c = cfg(), r = document.documentElement.style;
+  r.setProperty('--pri', c.colors.primary); r.setProperty('--on', lum(c.colors.primary) > .45 ? '#141821' : '#ffffff'); r.setProperty('--acc', c.colors.accent);
+  const lg = logo ? `<img src="${esc(logo)}" alt="">` : `<svg viewBox="0 0 32 32" width="28" height="28"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 5 L20 16 L16 27 L12 16 Z" fill="${c.colors.accent}"/></svg>`;
+  $('#pvHead').innerHTML = lg + (c.showName || !logo ? `<span>${esc(c.name)}</span>` : '') + '<nav><span class="on">Αρχική</span><span>Τεστ</span><span>Σχολές</span></nav>';
+  $('#pvName').textContent = c.name; $('#pvTag').textContent = c.tagline;
+  [1, 2, 3, 4].forEach(i => $('#c' + i).style.background = f.elements['f' + i].value);
+  const k = c.contact, has = k.text || k.phone || k.email || k.web;
+  $('#pvContact').hidden = !has;
+  $('#pvContact').innerHTML = has ? `<b>${esc(k.title)}</b><br>${esc(k.text)}<br>${[k.phone, k.email, k.web].filter(Boolean).map(esc).join(' · ')}` : '';
+  $('#lgPrev').hidden = !logo; if (logo) $('#lgPrev').src = logo;
+  $('#out').textContent = file(c);
+}
+f.addEventListener('input', upd);
+
+/* λογότυπο: σμίκρυνση για να μένει μικρό το config.js */
+function load(fl) {
+  if (!fl) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    if (fl.type === 'image/svg+xml') { logo = rd.result; upd(); toast('Το λογότυπο μπήκε'); return; }
+    const im = new Image();
+    im.onload = () => { const h = Math.min(160, im.height), w = Math.round(im.width * h / im.height), cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(im, 0, 0, w, h); logo = cv.toDataURL('image/png'); upd(); toast('Το λογότυπο μπήκε'); };
+    im.src = rd.result;
+  };
+  rd.readAsDataURL(fl);
+}
+$('#drop').addEventListener('click', () => $('#file').click());
+$('#drop').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#file').click(); } });
+$('#file').addEventListener('change', e => load(e.target.files[0]));
+$('#drop').addEventListener('dragover', e => e.preventDefault());
+$('#drop').addEventListener('drop', e => { e.preventDefault(); load(e.dataTransfer.files[0]); });
+$('#noLogo').addEventListener('click', () => { logo = ''; upd(); });
+$('#defCol').addEventListener('click', () => { Object.entries(DEF).forEach(([k, v]) => set(k, v)); upd(); });
+/* χρώματα από το λογότυπο: το πιο «έντονο» και το πιο σκούρο χρώμα της εικόνας */
+$('#pickLogo').addEventListener('click', () => {
+  if (!logo) { toast('Ανέβασε πρώτα λογότυπο'); return; }
+  const im = new Image();
+  im.onload = () => {
+    const cv = document.createElement('canvas'), W = 60, H = Math.max(1, Math.round(60 * im.height / im.width)); cv.width = W; cv.height = H;
+    const x = cv.getContext('2d'); x.drawImage(im, 0, 0, W, H);
+    let d; try { d = x.getImageData(0, 0, W, H).data; } catch (e) { toast('Δεν διαβάζεται αυτή η εικόνα'); return; }
+    let best = null, bs = -1, dark = null, dl = 9;
+    for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 200) continue; const r = d[i], g = d[i + 1], b = d[i + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b), sat = mx ? (mx - mn) / mx : 0, l = (r + g + b) / 765;
+      if (sat * (1 - Math.abs(l - .5)) > bs && l > .15 && l < .85) { bs = sat * (1 - Math.abs(l - .5)); best = [r, g, b]; }
+      if (l < dl && l > .02) { dl = l; dark = [r, g, b]; } }
+    const h = a => '#' + a.map(v => v.toString(16).padStart(2, '0')).join('');
+    if (best) set('accent', h(best));
+    set('primary', dark && dl < .35 ? h(dark) : best ? h(best) : DEF.primary);
+    upd(); toast('Πήρα χρώματα από το λογότυπο');
+  };
+  im.src = logo;
+});
+$('#dl').addEventListener('click', () => {
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([file(cfg())], { type: 'text/javascript' })); a.download = 'config.js'; document.body.appendChild(a); a.click(); a.remove(); toast('Κατέβηκε το config.js'); }
+  catch (e) { toast('Δεν επιτρέπεται το κατέβασμα. Χρησιμοποίησε «Αντιγραφή».'); }
+});
+$('#cp').addEventListener('click', async () => { try { await navigator.clipboard.writeText(file(cfg())); toast('Αντιγράφηκε'); } catch (e) { $('#out').parentElement.open = true; toast('Αντέγραψέ το από το πλαίσιο'); } });
+upd();
+}
+</script>
+</body>
+</html>
